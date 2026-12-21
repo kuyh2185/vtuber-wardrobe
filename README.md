@@ -9,6 +9,14 @@ https://kuyh2185.github.io/vtuber-wardrobe/
 - 지금은 VRoid로 만든 VRM 0.x만 입힐 수 있다. 시청자 투표는 가상의 표다.
 - 빌드 없음. `main`에 push하면 GitHub Pages로 배포된다.
 
+## 옷 붓 (새 방향, `brush/`)
+
+https://kuyh2185.github.io/vtuber-wardrobe/brush/
+
+- 캐릭터 몸 메시를 3.5mm 띄운 전신 한 겹을 바탕 옷으로 입히고, 그 위를 붓으로 칠한다. 같은 뼈에 묶여 같이 움직인다.
+- 칠은 UV 그림에 쌓이고 붓은 3D 거리로 재므로 이음선 양쪽이 같이 칠해진다(`brush/paint.js`).
+- 점검: `PLAYWRIGHT=<playwright 경로> node brush/check.mjs out/brush` (설치된 크롬 사용).
+
 ## 점검
 
 ```

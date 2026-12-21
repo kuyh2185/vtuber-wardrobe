@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>옷 붓 · 시험판</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#16131d;--ink2:#201b2b;--line:#3a3347;--mute:#a59db4;--text:#f4f0ea;--hot:#ff5c9a;--gold:#e5bc63;--panel:300px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font:15px/1.5 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+#stage{position:fixed;inset:0 var(--panel) 0 0;background:radial-gradient(70% 60% at 50% 42%,#3b2f4e 0,#221c2e 58%,#16131d 100%)}
+#stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#hud{position:absolute;left:20px;top:18px;pointer-events:none;font-weight:800;letter-spacing:-.02em;font-size:18px}
+#hud small{display:block;font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0}
+#tag{position:absolute;left:20px;bottom:18px;max-width:calc(100% - 40px);font-size:13px;color:var(--mute);pointer-events:none}
+#fps{position:absolute;right:16px;top:16px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
+#panel{position:fixed;top:0;right:0;bottom:0;width:var(--panel);background:var(--ink2);border-left:1px solid var(--line);overflow:auto;padding:14px 18px 20px}
+h3{margin:16px 0 8px;font-size:13px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+h3 small{font-weight:400;font-size:12px}
+h3 output{color:var(--text);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.row.end{margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;cursor:pointer;font-size:13.5px}
+.chip[aria-pressed=true]{border-color:var(--hot);background:#ff5c9a22}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid #fff4}
+.sw{gap:8px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff22;background:var(--c);cursor:pointer;padding:0;position:relative}
+.dot[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+.dot.pick{background:conic-gradient(#ff5c9a,#e5bc63,#7ad39b,#5fb8ff,#a77bff,#ff5c9a);overflow:hidden}
+.dot.pick::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--c)}
+.dot.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--hot)}
+.ghost{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--ink);z-index:5;font-weight:700}
+#load.off{display:none}
+@media (max-width:760px){
+  html,body{overflow:auto}
+  #stage{position:relative;inset:auto;height:62svh}
+  #panel{position:relative;width:auto;border-left:0}
+}
+</style>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.2/lib/three-vrm.module.min.js"
+}}</script>
+</head>
+<body>
+<div id="load" role="status">캐릭터를 불러오는 중이에요</div>
+<main id="stage" aria-label="바탕 옷을 입은 캐릭터">
+  <div id="hud">옷 붓 <small>시험판 1단계 · 바탕 옷 + 칠하기</small></div>
+  <div id="fps"></div>
+  <div id="tag">옷 위를 누른 채 끌면 칠해져요. 빈 곳을 끌면 돌려 보고, 휠로 확대해요</div>
+</main>
+<aside id="panel"><div id="panel-body"></div></aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
